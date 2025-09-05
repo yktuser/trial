@@ -1,1 +1,80 @@
+<section id="college-directory" style="padding:20px; background-color:#f0f8ff; font-family:Arial, sans-serif;">
+  <h2 style="color:#ff6600; text-align:center;">Government Colleges Directory</h2>
+  <input type="text" id="search" placeholder="Search by college name or city" 
+         style="width:100%; padding:10px; margin:15px 0; border-radius:8px; border:1px solid #ccc; font-size:16px;">
+  
+  <div id="college-container"></div>
+</section>
 
+<script>
+  // --- Sample College Data ---
+  const colleges = [
+    // Arts Stream
+    {name:"Hindu College", location:"Delhi", stream:"Arts", courses:["BA English","BA History"], fees:"₹15,000–₹30,000/year", website:"https://www.hinducollege.ac.in"},
+    {name:"Miranda House", location:"Delhi", stream:"Arts", courses:["BA English","BA Psychology"], fees:"₹20,000–₹35,000/year", website:"https://www.mirandahouse.ac.in"},
+    {name:"St. Xavier's College", location:"Mumbai", stream:"Arts", courses:["BA Arts"], fees:"₹25,000–₹40,000/year", website:"https://www.xaviers.edu"},
+
+    // Commerce Stream
+    {name:"Hansraj College", location:"Delhi", stream:"Commerce", courses:["B.Com Hons","B.Com"], fees:"₹20,000–₹35,000/year", website:"https://www.hansrajcollege.ac.in"},
+    {name:"SRCC", location:"Delhi", stream:"Commerce", courses:["B.Com Hons","BA Economics"], fees:"₹25,000–₹40,000/year", website:"https://www.srcc.edu"},
+    {name:"St. Xavier's College", location:"Kolkata", stream:"Commerce", courses:["B.Com"], fees:"₹30,000–₹45,000/year", website:"https://www.sxccal.edu"},
+
+    // Science Stream
+    {name:"St. Xavier's College", location:"Mumbai", stream:"Science", courses:["B.Sc Physics","B.Sc Chemistry"], fees:"₹30,000–₹50,000/year", website:"https://www.xaviers.edu"},
+    {name:"Presidency University", location:"Kolkata", stream:"Science", courses:["B.Sc Physics","B.Sc Biology"], fees:"₹25,000–₹40,000/year", website:"https://www.presiuniv.ac.in"},
+    {name:"University of Delhi Colleges", location:"Delhi", stream:"Science", courses:["B.Sc in various specializations"], fees:"₹20,000–₹35,000/year", website:"https://www.du.ac.in"}
+  ];
+
+  // --- Function to display colleges by stream ---
+  function displayColleges(list){
+    const container = document.getElementById('college-container');
+    container.innerHTML = '';
+
+    // Group colleges by stream
+    const streams = ["Arts","Commerce","Science"];
+    streams.forEach(stream => {
+      const streamColleges = list.filter(c => c.stream === stream);
+      if(streamColleges.length > 0){
+        const streamHeader = document.createElement('h3');
+        streamHeader.textContent = stream + " Stream";
+        streamHeader.style.color = "#0066cc";
+        streamHeader.style.marginTop = "20px";
+        container.appendChild(streamHeader);
+
+        streamColleges.forEach(college => {
+          const card = document.createElement('div');
+          card.style.border = "1px solid #ccc";
+          card.style.padding = "15px";
+          card.style.margin = "10px 0";
+          card.style.borderRadius = "8px";
+          card.style.backgroundColor = "#e6ffe6";
+          card.innerHTML = `
+            <h4 style="margin:0 0 10px 0;">${college.name}</h4>
+            <p><strong>Location:</strong> ${college.location}</p>
+            <p><strong>Courses:</strong> ${college.courses.join(', ')}</p>
+            <p><strong>Fees:</strong> ${college.fees}</p>
+            <p><strong>Website:</strong> <a href="${college.website}" target="_blank">${college.website}</a></p>
+          `;
+          container.appendChild(card);
+        });
+      }
+    });
+  }
+
+  // --- Initial Display ---
+  displayColleges(colleges);
+
+  // --- Search Functionality ---
+  document.getElementById('search').addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase();
+    const filtered = colleges.filter(c => c.name.toLowerCase().includes(term) || c.location.toLowerCase().includes(term));
+    displayColleges(filtered);
+  });
+</script>
+<section id="location-section" style="padding:20px; background-color:#f0f8ff; font-family:Arial, sans-serif;">
+  <h2 style="color:#ff6600; text-align:center;">Find Nearby Government Colleges</h2>
+  <input type="text" id="search" placeholder="Search by college name or city" 
+         style="width:100%; padding:10px; margin:15px 0; border-radius:8px; border:1px solid #ccc; font-size:16px;">
+  
+  <div id="map" style="width:100%; height:400px; margin-bottom:20px;"></div>
+  <div id="college-list"></div>
